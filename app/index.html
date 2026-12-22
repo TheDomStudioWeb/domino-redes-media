@@ -597,6 +597,7 @@ function explicaFallo(d){
   if(/too large|file size|size.{0,20}exceed|tamaño/i.test(d))return'el archivo es demasiado grande. Probá con uno más liviano.';
   return'«'+d.slice(0,220)+(d.length>220?'…':'')+'»'
 }
+window.explicaFallo=explicaFallo; // lo usa «Publicar ahora», que está en el otro script
 async function ghRun(wf,inputs,onst){
   const base=`https://api.github.com/repos/${GH_REPO}/actions`;const t0=Date.now()-90000;
   const r=await fetch(`${base}/workflows/${wf}/dispatches`,{method:'POST',headers:hdr({Accept:'application/vnd.github+json','Content-Type':'application/json'}),body:JSON.stringify({ref:'main',inputs:inputs||{}})});
