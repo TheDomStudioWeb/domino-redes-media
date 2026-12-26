@@ -143,6 +143,25 @@ th:first-child,td span.up,td span.dn{white-space:nowrap}
 .frente .alert:has(.pri){flex-wrap:nowrap}
 .frente .alert:has(.pri) .t{flex-basis:0}
 }
+
+/* Ingreso: foto del rubro y acceso en dos planos, con corte en ángulo (misma familia que las otras apps DOMino).
+   Celular: la foto va arriba. PC (desde 1024 px) y celular acostado: la foto ocupa la izquierda. */
+.ing{position:fixed;inset:0;z-index:5;overflow:auto;background:var(--bg)}
+.ing::before{content:"";display:block;height:clamp(210px,40vh,560px);background:url(ingreso.webp) 60% 62%/cover;clip-path:polygon(0 0,100% 0,100% calc(100% - 13vw),0 100%)}
+.ing-acc{max-width:460px;margin:0 auto;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+.ing-acc>img{width:76px;height:76px;border-radius:16px;display:block;margin:0 auto 14px}
+.ing-acc h1{font-size:26px;margin:0 auto 6px}
+.ing-acc .btn.pri{min-height:52px;padding:0 28px;font-size:15px;border-radius:26px}
+.ing-acc .row{justify-content:center;margin-top:20px}
+.ing-acc form,.ing-acc .conf{text-align:left;margin-top:26px;padding-top:20px;border-top:1px solid var(--hair)}
+.ing-acc .conf .row{justify-content:flex-start;margin-top:14px}
+.ing-acc textarea{min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.ing-acc .sig{margin-top:28px;border-top:0}
+@media (min-width:1024px),(min-width:600px) and (max-height:480px) and (orientation:landscape){
+  .ing::before{position:fixed;inset:0 42% 0 0;height:auto;clip-path:polygon(0 0,100% 0,calc(100% - 9vw) 100%,0 100%)}
+  .ing-acc{box-sizing:border-box;width:42%;max-width:none;min-height:100%;margin:0 0 0 58%;padding:32px clamp(32px,4vw,80px);display:flex;flex-direction:column;justify-content:center}
+  .ing-acc>*{width:100%;max-width:440px;margin-inline:auto}
+}
 </style>
 <div class="wrap" id="app"><p class="muted" style="padding:24px;text-align:center">Cargando…</p></div>
 <script>
@@ -758,7 +777,7 @@ document.addEventListener('change',async e=>{
 
 /* ---- Acceso con Google ---- */
 function login(msg){
-  window.DRSHOW('<div class="card" style="max-width:420px;margin:12vh auto;text-align:center"><h1>DOMino Redes</h1><p class="muted">Gestor de redes sociales de The DOM Studio Web</p>'+(msg?'<p style="color:var(--sin)">'+esc(msg)+'</p>':'')+'<button class="btn pri" id="gbtn">Entrar con Google</button><div class="sig">Desarrollado por The DOM Studio Web · WhatsApp 261-3431216</div></div>');
+  window.DRSHOW('<div class="ing"><div class="ing-acc"><img src="icon-192.png" alt=""><h1>DOMino Redes</h1><p class="muted">Gestor de redes sociales de The DOM Studio Web</p>'+(msg?'<p style="color:var(--sin)">'+esc(msg)+'</p>':'')+'<div class="row"><button class="btn pri" id="gbtn">Entrar con Google</button></div><div class="sig">Desarrollado por The DOM Studio Web · WhatsApp 261-3431216 · thedomstudioweb@gmail.com</div></div></div>');
   $('#gbtn').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){login('No se pudo iniciar sesión ('+(e.code||'error')+').')}};
 }
 onAuthStateChanged(auth,u=>{
